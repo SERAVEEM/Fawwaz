@@ -9,9 +9,9 @@ interface Props {
 	type?: string | undefined;
 }
 
-const defaultTitle = 'FAWWAZ SIDIQ NURSETO (SERAVEEM) — Product Engineer';
+const defaultTitle = 'FAWWAZ. — Founder & Lead of Perspective std.';
 const defaultDescription =
-	'Official portfolio and engineering archive of Fawwaz Sidiq Nurseto (SERAVEEM) — Product Engineer specializing in microservices, distributed architectures, and high-performance digital experiences.';
+	'Portfolio & engineering archive of Fawwaz Sidiq Nurseto (SERAVEEM).';
 
 const {
 	title = defaultTitle,
@@ -24,10 +24,15 @@ const siteUrl = Astro.site ? Astro.site.toString().replace(/\/$/, '') : 'https:/
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const canonicalURL = new URL(Astro.url.pathname, siteUrl).toString();
 
-const resolvedImage = image || `${base}/assets/og-preview.png`;
+const resolvedImage = image || `${base}/assets/og-preview-v2.jpg`;
 const ogImageURL = resolvedImage.startsWith('http')
 	? resolvedImage
 	: new URL(resolvedImage.replace(/\/+/g, '/'), siteUrl).toString();
+const ogImageType = ogImageURL.endsWith('.png')
+	? 'image/png'
+	: ogImageURL.endsWith('.webp')
+		? 'image/webp'
+		: 'image/jpeg';
 
 // Schema.org structured data (Person & WebSite Entity Graph)
 const schemaData = {
@@ -48,9 +53,9 @@ const schemaData = {
 				'Seraveeem',
 				'Seravem',
 			],
-			jobTitle: 'Product Engineer',
+			jobTitle: 'Founder & Lead',
 			description:
-				'Product Engineer & Creative Developer specializing in decoupled microservices, fullstack architectures, and high-performance motion design.',
+				'Founder & Lead of Perspective std. — bridging UI/UX craft with high-performance web engineering and modular architectures.',
 			url: `${siteUrl}${base}/`,
 			image: `${siteUrl}${base}/webp/fawwaz-bncc-portrait.webp`,
 			sameAs: [
@@ -94,7 +99,7 @@ const schemaData = {
 <meta name="author" content="Fawwaz Sidiq Nurseto" />
 <meta
 	name="keywords"
-	content="Fawwaz, Fawwaz Sidi, Fawwaz Sidiq Nurseto, SERAVEEM, Seraveeem, Seravem, Product Engineer, Fullstack Engineer, Microservices, Perspective std, BINUS, Portfolio"
+	content="Fawwaz, Fawwaz Sidi, Fawwaz Sidiq Nurseto, SERAVEEM, Seraveeem, Seravem, Founder & Lead, Product Engineer, Fullstack Engineer, Microservices, Perspective std, BINUS, Portfolio"
 />
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
 <meta name="google-site-verification" content="googlef77ef86df9a45ee8" />
@@ -110,10 +115,10 @@ const schemaData = {
 <meta property="og:description" content={description} />
 <meta property="og:url" content={canonicalURL} />
 <meta property="og:image" content={ogImageURL} />
-<meta property="og:image:type" content="image/png" />
-<meta property="og:image:width" content="1200" />
-<meta property="og:image:height" content="630" />
-<meta property="og:image:alt" content="Fawwaz Sidiq Nurseto (SERAVEEM) — Product Engineer" />
+<meta property="og:image:type" content={ogImageType} />
+<meta property="og:image:width" content="1280" />
+<meta property="og:image:height" content="720" />
+<meta property="og:image:alt" content="FAWWAZ. — Founder & Lead of Perspective std." />
 <meta property="og:locale" content="en_US" />
 
 <!-- Twitter / X Cards -->
